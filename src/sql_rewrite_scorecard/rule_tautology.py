@@ -25,6 +25,7 @@ from sql_rewrite_scorecard.tokens import (
     strip_leading_not,
     unwrap_parens,
 )
+from .rule04_between import check_rule04_between
 
 
 def _rule04_swapped_collation_reason(
@@ -395,6 +396,13 @@ def check_rule04_expr(
                     )
                 )
                 break
+        
+        findings.extend(
+            check_rule04_between(
+                conn, or_parts, node, tables, columns,
+                source=source, stmt_index=stmt_index, line=line, stmt_sql=stmt_sql,
+            )
+        )
 
         for part in or_parts:
             findings.extend(

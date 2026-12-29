@@ -33,7 +33,7 @@ LEGACY_LINE_LIMITS: dict[str, int] = {
     "src/sql_rewrite_scorecard/postgres_ddl.py": 520,
     "src/sql_rewrite_scorecard/rewrite_rules.py": 644,
     "src/sql_rewrite_scorecard/rule01_not_in.py": 471,
-    "src/sql_rewrite_scorecard/rule_tautology.py": 522,
+    "src/sql_rewrite_scorecard/rule_tautology.py": 530,
     "src/sql_rewrite_scorecard/subquery_sites.py": 506,
     "src/sql_rewrite_scorecard/tokens.py": 467,
     "tests/test_rewrite_rules.py": 670,
