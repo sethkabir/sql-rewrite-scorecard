@@ -3,7 +3,9 @@
 
 """Tautology rewrite checks for Rule 4 (x = c OR x <> c) and Rule 10 (x = x)."""
 from __future__ import annotations
+
 import sqlite3
+
 from sql_rewrite_scorecard.ast_visitors import parse_bare_column_ref
 from sql_rewrite_scorecard.models import ColumnNullability, JoinNode, QueryFinding, Token
 from sql_rewrite_scorecard.nullability import (
@@ -12,6 +14,7 @@ from sql_rewrite_scorecard.nullability import (
     inspect_column_nullability,
     is_shadowed_bool_column,
 )
+from sql_rewrite_scorecard.rule04_between import check_rule04_between
 from sql_rewrite_scorecard.tokens import (
     collect_atomic_predicates,
     format_tokens,
@@ -22,7 +25,7 @@ from sql_rewrite_scorecard.tokens import (
     strip_leading_not,
     unwrap_parens,
 )
-from .rule04_between import check_rule04_between
+
 
 def _rule04_swapped_collation_reason(
     conn: sqlite3.Connection,
@@ -389,12 +392,8 @@ def check_rule04_expr(
                 )
                 break
         
-        findings.extend(
-            check_rule04_between(
-                conn, or_parts, node, tables, columns,
-                source=source, stmt_index=stmt_index, line=line, stmt_sql=stmt_sql,
-            )
-        )
+        findings.extend(check_rule04_between(
+            conn, or_parts, node, tables, columns, source=source, stmt_index=stmt_index, line=line, stmt_sql=stmt_sql,))
 
         for part in or_parts:
             findings.extend(
