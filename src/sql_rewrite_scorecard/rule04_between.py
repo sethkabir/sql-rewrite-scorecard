@@ -5,24 +5,13 @@
 
 from __future__ import annotations
 
-import sqlite3
-
-from sql_rewrite_scorecard.ast_visitors import parse_bare_column_ref
-from sql_rewrite_scorecard.models import ColumnNullability, JoinNode, QueryFinding, Token
+from sql_rewrite_scorecard.models import QueryFinding
 from sql_rewrite_scorecard.nullability import (
     classify_operand,
-    column_collation,
-    inspect_column_nullability,
-    is_shadowed_bool_column,
 )
 from sql_rewrite_scorecard.tokens import (
-    collect_atomic_predicates,
-    format_tokens,
     is_word,
-    parse_simple_comparison,
     split_top_level_bool,
-    split_top_level_commas,
-    strip_leading_not,
     unwrap_parens,
 )
 

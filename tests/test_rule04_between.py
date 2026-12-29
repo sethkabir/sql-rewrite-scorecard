@@ -1,3 +1,4 @@
+# Copyright 2026 Zuhal Karadavut
 # SPDX-License-Identifier: Apache-2.0
 
 """Rule 4: BETWEEN / NOT BETWEEN tautology detection (issue #40)."""
@@ -48,6 +49,18 @@ class TestRule04Between(unittest.TestCase):
         self.assertEqual(len(findings), 1)
         self.assertTrue(findings[0].allowed)
         self.assertEqual(findings[0].rule, "rule04")
+    
+    def test_left_join_null_extended_column_is_flagged(self) -> None:
+        findings = scan_sql_text(
+            self.conn,
+            "SELECT s.id FROM s LEFT JOIN m ON s.id = m.id "
+            "WHERE m.x BETWEEN 1 AND 3 OR m.x NOT BETWEEN 1 AND 3",
+            rules="rule04",
+        )
+        self.assertEqual(len(findings), 1)
+        self.assertFalse(findings[0].allowed)
+        self.assertEqual(findings[0].rule, "rule04")
+        self.assertIn("outer join", findings[0].reason.lower())
 
 
 if __name__ == "__main__":
